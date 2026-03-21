@@ -6,6 +6,22 @@ const CreepUtils = {
         }
     },
 
+    collectEnergy(creep, harvestFallback = true) {
+        const target = creep.pos.findClosestByPath(FIND_STRUCTURES, {
+            filter: s => (s.structureType === STRUCTURE_CONTAINER || s.structureType === STRUCTURE_STORAGE) &&
+                        s.store.getUsedCapacity(RESOURCE_ENERGY) >= creep.store.getFreeCapacity()
+        });
+
+        if (target) {
+            if (creep.withdraw(target, RESOURCE_ENERGY) === ERR_NOT_IN_RANGE) {
+                creep.moveTo(target);
+                creep.say('🔃');
+            }
+        } else if (harvestFallback) {
+            this.harvest(creep);
+        }
+    },
+
     deposit(creep) {
         let target = creep.pos.findClosestByPath(FIND_STRUCTURES, {
             filter: s => (s.structureType === STRUCTURE_SPAWN || s.structureType === STRUCTURE_EXTENSION) &&
@@ -59,6 +75,15 @@ const CreepUtils = {
             if (creep.build(target) === ERR_NOT_IN_RANGE) {
                 creep.moveTo(target, { visualizePathStyle: { stroke: '#ffffff' } });
             }
+        }
+    },
+
+    placeRoad(creep) {
+        const roads = creep.pos.lookFor(LOOK_STRUCTURES).filter(s => s.structureType === STRUCTURE_ROAD);
+        const sites = creep.pos.lookFor(LOOK_CONSTRUCTION_SITES).filter(s => s.structureType === STRUCTURE_ROAD);
+
+        if (roads.length === 0 && sites.length === 0) {
+            creep.pos.createConstructionSite(STRUCTURE_ROAD);
         }
     },
 
