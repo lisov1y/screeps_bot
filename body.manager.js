@@ -25,7 +25,7 @@ const BodyManager = {
     getUpgraderBody(energy) {
         // Upgraders need max WORK with enough CARRY to stay busy at controller
         if (energy <= 300)  return [WORK, CARRY, MOVE];
-        if (energy <= 550)  return [WORK, WORK, CARRY, CARRY, MOVE, MOVE];
+        if (energy <= 550)  return [WORK, WORK, WORK, CARRY, CARRY, CARRY, MOVE, MOVE];
         if (energy <= 800)  return [WORK, WORK, WORK, CARRY, CARRY, MOVE, MOVE];
         if (energy <= 1300) return [WORK, WORK, WORK, WORK, CARRY, CARRY, CARRY, MOVE, MOVE, MOVE];
         if (energy <= 2000) return [WORK, WORK, WORK, WORK, WORK, WORK, CARRY, CARRY, CARRY, MOVE, MOVE, MOVE, MOVE];
@@ -35,7 +35,7 @@ const BodyManager = {
     getBuilderBody(energy) {
         // Builders need balanced WORK/CARRY - more CARRY means less trips
         if (energy <= 300)  return [WORK, CARRY, MOVE];
-        if (energy <= 550)  return [WORK, WORK, CARRY, CARRY, MOVE, MOVE];
+        if (energy <= 550)  return [WORK, WORK, CARRY, CARRY, CARRY, CARRY, MOVE, MOVE];
         if (energy <= 800)  return [WORK, WORK, WORK, CARRY, CARRY, CARRY, MOVE, MOVE, MOVE];
         if (energy <= 1300) return [WORK, WORK, WORK, WORK, CARRY, CARRY, CARRY, CARRY, MOVE, MOVE, MOVE, MOVE];
         if (energy <= 2000) return [WORK, WORK, WORK, WORK, WORK, CARRY, CARRY, CARRY, CARRY, CARRY, MOVE, MOVE, MOVE, MOVE, MOVE];

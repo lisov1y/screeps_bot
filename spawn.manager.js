@@ -5,7 +5,7 @@ const SpawnManager = {
     getDesired(room) {
         const rcl = room.controller.level;
 
-        if (rcl <= 2) return { harvester: 4, upgrader: 2, builder: 1, repairer: 0 };
+        if (rcl <= 2) return { harvester: 4, upgrader: 2, builder: 2, repairer: 0 };
         if (rcl <= 4) return { harvester: 3, upgrader: 2, builder: 2, repairer: 1 };
         if (rcl <= 6) return { harvester: 3, upgrader: 3, builder: 2, repairer: 1 };
         return              { harvester: 2, upgrader: 4, builder: 1, repairer: 1 };

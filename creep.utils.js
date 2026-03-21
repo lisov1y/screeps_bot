@@ -78,15 +78,6 @@ const CreepUtils = {
         }
     },
 
-    placeRoad(creep) {
-        const roads = creep.pos.lookFor(LOOK_STRUCTURES).filter(s => s.structureType === STRUCTURE_ROAD);
-        const sites = creep.pos.lookFor(LOOK_CONSTRUCTION_SITES).filter(s => s.structureType === STRUCTURE_ROAD);
-
-        if (roads.length === 0 && sites.length === 0) {
-            creep.pos.createConstructionSite(STRUCTURE_ROAD);
-        }
-    },
-
     toggleWorking(creep) {
         if (creep.memory.working && creep.store.getUsedCapacity() === 0) {
             creep.memory.working = false;
