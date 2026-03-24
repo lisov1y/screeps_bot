@@ -15,7 +15,7 @@ const repairer = {
             });
             if (tower) {
                 if (creep.transfer(tower, RESOURCE_ENERGY) === ERR_NOT_IN_RANGE) {
-                    creep.moveTo(tower, { visualizePathStyle: { stroke: '#ff0000' } });
+                    creep.moveTo(tower, { visualizePathStyle: { stroke: '#ff0000' }, reusePath: 20 });
                 }
             }
         }
@@ -45,7 +45,7 @@ const repairer = {
             }
             if (target) {
                 if (creep.repair(target) === ERR_NOT_IN_RANGE) {
-                    creep.moveTo(target, { visualizePathStyle: { stroke: '#00ff00' } });
+                    creep.moveTo(target, { visualizePathStyle: { stroke: '#00ff00' }, reusePath: 20 });
                 }
             }
         }

@@ -10,7 +10,8 @@ const TowerManager = {
             if (enemy) {
                 tower.attack(enemy);
             } else {
-                const WALL_MAX_HITS = 10000;
+                const WALL_MAX_HITS = 50000;
+                const RAMPART_MAX_HITS = 50000;
                 let target = tower.pos.findClosestByRange(FIND_STRUCTURES, {
                     filter: s => (s.structureType === STRUCTURE_SPAWN ||
                                   s.structureType === STRUCTURE_EXTENSION) &&
@@ -23,8 +24,12 @@ const TowerManager = {
                 }
                 if (!target) {
                     target = tower.pos.findClosestByRange(FIND_STRUCTURES, {
-                        filter: s => (s.structureType === STRUCTURE_RAMPART ||
-                                      s.structureType === STRUCTURE_ROAD) && s.hits < s.hitsMax
+                        filter: s => s.structureType === STRUCTURE_RAMPART && s.hits < RAMPART_MAX_HITS
+                    });
+                }
+                if (!target) {
+                    target = tower.pos.findClosestByRange(FIND_STRUCTURES, {
+                        filter: s => (s.structureType === STRUCTURE_ROAD) && s.hits < s.hitsMax
                     });
                 }
                 if (!target) {
